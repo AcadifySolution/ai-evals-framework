@@ -39,6 +39,18 @@ Review [configuration](evals/config.py) and [security guidance](SECURITY.md) bef
 using sensitive datasets. Scores do not establish regulatory compliance or prove
 that an answer is safe or true.
 
+### Check the action behind an answer
+
+Suppose a support agent replies “Your refund is complete.” Compare two
+runs with identical text. In one, the refund was recorded once. In the
+other, the payment service timed out and the outcome is unknown. The
+text metrics receive the same inputs in both runs.
+
+Keep the tool result and final account state alongside each sample in a
+separate test log. Flag an unconfirmed refund for review even if the
+answer matches the reference. For more examples of how to design these
+checks, see [Acadify AI Lab’s agent evaluation playbook](https://ai.acadifysolution.com/research/materials/agent-evaluation-playbook).
+
 ## Explore the implementation
 
 - [Example dataset](examples/dataset.json): start with the expected sample format.
